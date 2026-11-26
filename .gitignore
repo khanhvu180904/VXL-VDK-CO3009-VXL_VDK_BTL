@@ -1,0 +1,18 @@
+# Build directories
+Debug/
+Release/
+
+# Compiled Object files and binaries
+*.o
+*.d
+*.su
+*.elf
+*.bin
+*.hex
+*.map
+*.list
+*.log
+
+# IDE / Workspace metadata
+.metadata/
+*.launch
