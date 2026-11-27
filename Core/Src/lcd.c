@@ -91,7 +91,8 @@ void lcd_update(void) {
 
 	case MAN_INIT:
 	case MAN_RED1_GREEN2:   sprintf(line0, "MAN: RED1 - GRN2"); break;
-	case MAN_AMBER1_AMBER2: sprintf(line0, "MAN: AMB1 - AMB2"); break;
+	case MAN_RED1_AMBER2: sprintf(line0, "MAN: RED1 - AMB2"); break;
+	case MAN_AMBER1_RED2: sprintf(line0, "MAN: AMB1 - RED2"); break;
 	case MAN_GREEN1_RED2:   sprintf(line0, "MAN: GRN1 - RED2"); break;
 
 	case TUNE_INIT:

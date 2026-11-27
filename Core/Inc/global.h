@@ -22,8 +22,9 @@
 
 #define MAN_INIT			10
 #define MAN_RED1_GREEN2		11
-#define MAN_AMBER1_AMBER2	12
-#define MAN_GREEN1_RED2		13
+#define MAN_RED1_AMBER2		12
+#define MAN_AMBER1_RED2		13
+#define MAN_GREEN1_RED2		14
 
 #define TUNE_INIT			20
 #define TUNE_RED			21
