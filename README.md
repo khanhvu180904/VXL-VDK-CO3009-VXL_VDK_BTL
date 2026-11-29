@@ -16,7 +16,7 @@ Hệ thống điều khiển đèn giao thông cho ngã tư 2 tuyến đường 
 - **Bộ lập lịch hợp tác O(1) (`scheduler.c`)**: Quản lý hàng đợi theo độ trễ tương đối, hàm cập nhật `SCH_Update()` chạy trong ngắt `TIM2` (chu kỳ `10 ms`) đạt độ phức tạp $O(1)$, hỗ trợ cả tác vụ định kỳ và tác vụ chạy 1 lần (`one-shot task`), không dùng `HAL_Delay` trong `while(1)`.
 - **3 chế độ hoạt động độc lập phần cứng (`fsm_automatic.c`, `fsm_manual.c`, `fsm_tuning.c`)**:
   1. **Chế độ Tự động (`AUTOMATIC`)**: Luân phiên 4 pha đèn (`RED1_GREEN2` $\rightarrow$ `RED1_AMBER2` $\rightarrow$ `GREEN1_RED2` $\rightarrow$ `AMBER1_RED2`), đếm ngược thời gian từng tuyến trên màn hình LCD 16x2.
-  2. **Chế độ Bằng tay (`MANUAL`)**: Cho phép đổi pha đèn thủ công bằng Nút 2 hoặc Nút 3 giữa `MAN_RED1_GREEN2` và `MAN_GREEN1_RED2` với trạng thái đèn Vàng `MAN_AMBER1_AMBER2` luôn kẹp giữa mỗi lần chuyển ở cả 2 chiều.
+  2. **Chế độ Bằng tay (`MANUAL`)**: Cho phép đổi pha đèn thủ công bằng Nút 2 hoặc Nút 3 giữa từ MAN_RED1_GREEN2 sang MAN_RED1_AMBER2 (Đỏ – Vàng), tiếp theo sang MAN_GREEN1_RED2 (Xanh – Đỏ), sang MAN_AMBER1_RED2 (Vàng – Đỏ), rồi quay lại MAN_RED1_GREEN2. 
   3. **Chế độ Chỉnh thời gian (`TUNING`)**: Chỉnh thời gian Đỏ, Vàng, Xanh từ `1s` đến `99s` (hỗ trợ nhấn đơn và nhấn giữ). Khi tăng/giảm đèn Vàng hoặc đèn Xanh, thời gian đèn Đỏ nháp tự động cập nhật theo công thức $\text{Đỏ} = \text{Xanh} + \text{Vàng}$ và hiển thị trực tiếp trên LCD.
 - **Đo nhiệt độ, độ ẩm (`dht20.c`) & Hiển thị LCD (`lcd.c`)**: Đọc cảm biến DHT20 qua I2C1 theo 2 bước không chặn mỗi `1000 ms` và cập nhật LCD 16x2 mỗi `500 ms`.
 
